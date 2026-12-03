@@ -102,21 +102,21 @@ export function describeError(err) {
    ---------------------------------------------------------------------- */
 
 export async function withState(url, { onLoading, onLoaded, onEmpty, onError }) {
-    handlers.loading();
+    onLoading();
 
     try {
         const trails = await loadTrails(url);
 
         if (trails.length === 0) {
-            handlers.empty();
+            onEmpty();
             return "empty";
         }
 
-        handlers.loaded(trails);
+        onLoaded(trails);
         return "loaded";
 
     } catch (err) {
-        handlers.error(describeError(err));
+        onError(describeError(err));
         return "error";
     }
 }
